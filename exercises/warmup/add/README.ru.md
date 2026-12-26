@@ -7,9 +7,7 @@
 Соберите и запустите тесты из корня репозитория. На заготовке тесты завершатся с ошибкой и пройдут после правильной реализации.
 
 ```sh
-cmake -S . -B out/add
-cmake --build out/add --target add_tests
-./out/add/exercises/warmup/add/add_tests
+./bys test add
 ```
 
 Когда в итоговой строке тестов появится `0 failed`, переходите к [`bys::find`](../../algorithms/find/README.ru.md).

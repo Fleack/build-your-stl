@@ -14,10 +14,8 @@
 
 ## Сборка и запуск тестов
 
-После реализации `bys::span` выполните команды из корня проекта.
+После реализации `bys::span` выполните команду из корня проекта.
 
 ```sh
-cmake -S . -B out/span
-cmake --build out/span --target span_tests
-./out/span/exercises/views/span/span_tests
+./bys test span
 ```

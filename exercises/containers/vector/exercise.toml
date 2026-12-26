@@ -1,0 +1,7 @@
+[reference]
+header = "vector"
+aliases = ["swap", "erase", "erase_if"]
+
+[[stage]]
+name = "Complete"
+tests = ["allocator.cpp", "lifetime.cpp", "modifiers.cpp", "vector.cpp"]

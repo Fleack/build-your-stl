@@ -13,10 +13,8 @@
 
 ## Сборка и запуск тестов
 
-После реализации `bys::lower_bound` выполните команды из корня проекта.
+После реализации `bys::lower_bound` выполните команду из корня проекта.
 
 ```sh
-cmake -S . -B out/lower_bound
-cmake --build out/lower_bound --target lower_bound_tests
-./out/lower_bound/exercises/algorithms/lower_bound/lower_bound_tests
+./bys test lower_bound
 ```

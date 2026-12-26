@@ -13,10 +13,8 @@
 
 ## Сборка и запуск тестов
 
-После реализации `bys::vector` выполните команды из корня проекта.
+После реализации `bys::vector` выполните команду из корня проекта.
 
 ```sh
-cmake -S . -B out/vector
-cmake --build out/vector --target vector_tests
-./out/vector/exercises/containers/vector/vector_tests
+./bys test vector
 ```

@@ -13,10 +13,8 @@ Implement both classic `upper_bound` overloads in [include/bys/upper_bound.hpp](
 
 ## Build and run tests
 
-After implementing `bys::upper_bound`, run these commands from the project root.
+After implementing `bys::upper_bound`, run this command from the project root.
 
 ```sh
-cmake -S . -B out/upper_bound
-cmake --build out/upper_bound --target upper_bound_tests
-./out/upper_bound/exercises/algorithms/upper_bound/upper_bound_tests
+./bys test upper_bound
 ```

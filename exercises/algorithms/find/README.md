@@ -13,10 +13,16 @@ Implement linear search in [include/bys/find.hpp](include/bys/find.hpp).
 
 ## Build and run tests
 
-After implementing `bys::find`, run these commands from the project root.
+Test your implementation stage by stage from the project root.
+
+1. Basic search, including empty ranges, missing values and the first match.
+2. Const elements, single-pass iterators and heterogeneous comparisons.
+3. Constant expressions and the comparison bound.
 
 ```sh
-cmake -S . -B out/find
-cmake --build out/find --target find_tests
-./out/find/exercises/algorithms/find/find_tests
+./bys test find 1
+./bys test find 2
+./bys test find 3
 ```
+
+Run `./bys test find` to test all stages.

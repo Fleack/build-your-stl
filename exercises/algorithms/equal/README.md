@@ -13,10 +13,8 @@ Implement element-by-element comparison of two ranges in [include/bys/equal.hpp]
 
 ## Build and run tests
 
-After implementing `bys::equal`, run these commands from the project root.
+After implementing `bys::equal`, run this command from the project root.
 
 ```sh
-cmake -S . -B out/equal
-cmake --build out/equal --target equal_tests
-./out/equal/exercises/algorithms/equal/equal_tests
+./bys test equal
 ```
