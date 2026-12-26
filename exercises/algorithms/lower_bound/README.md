@@ -13,10 +13,8 @@ Implement both classic `lower_bound` overloads in [include/bys/lower_bound.hpp](
 
 ## Build and run tests
 
-After implementing `bys::lower_bound`, run these commands from the project root.
+After implementing `bys::lower_bound`, run this command from the project root.
 
 ```sh
-cmake -S . -B out/lower_bound
-cmake --build out/lower_bound --target lower_bound_tests
-./out/lower_bound/exercises/algorithms/lower_bound/lower_bound_tests
+./bys test lower_bound
 ```

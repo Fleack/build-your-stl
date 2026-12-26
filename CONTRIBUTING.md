@@ -13,30 +13,36 @@ Use your personal fork to work through the exercises and keep your solutions the
 
 ## Check your change
 
-- For an exercise, build its test target and run it as described in the exercise README. Check new or changed tests with an implementation that meets the exercise requirements.
-- For changes to the test framework or shared build configuration, run the [framework self-tests](infrastructure/test/README.md#check-the-framework).
+- For an exercise, run `./bys test <exercise>` as described in its README. Check new or changed tests with an implementation that meets the exercise requirements.
+- For changes to the test framework or exercise infrastructure, run the reference checks below.
 - For documentation, check relative links and update both language versions together.
 
-To run the same reference tests as CI, use a separate build directory.
+Run the same reference tests and framework self-tests as CI:
 
 ```sh
-cmake -S . -B out/reference -DBYS_REFERENCE_TESTS=ON
-cmake --build out/reference --parallel
-ctest --test-dir out/reference --output-on-failure
+./bys check
 ```
 
-This mode tests the exercises against reference implementations and runs the framework self-tests. Use the exercise's own build instructions to test your implementation.
+This command uses a separate build directory (`out/reference`) and reference implementations. Your solutions remain untouched.
+
+For changes to the exercise infrastructure, also run:
+
+```sh
+python3 -m unittest discover -s tools/tests -v
+```
+
+The integration test requires Ninja and a C++20 compiler.
 
 ## Follow the code style
 
-Format changed C++ files with [`.clang-format`](.clang-format). Use `snake_case` for functions, variables and file names, and `PascalCase` for helper types. Keep the standard library names for the APIs that exercises reproduce, such as `bys::vector` and `value_type`. Name test targets `<exercise>_tests` and test cases `<exercise>.<scenario>`.
+Format changed C++ files with [`.clang-format`](.clang-format). Use `snake_case` for functions, variables and file names, and `PascalCase` for helper types. Keep the standard library names for the APIs that exercises reproduce, such as `bys::vector` and `value_type`. Name test cases `<exercise>.<scenario>`.
 
 ## Add an exercise
 
 - Keep the exercise independent and use C++20 and the project's test framework.
-- Add README in English and if possible in Russian, a starter header and a separate CMake test target.
+- Add a README in English and if possible in Russian, a starter header and an `exercise.toml` manifest.
 - Test the documented behavior and boundary cases. Add type, `constexpr` and complexity checks where the contract calls for them.
-- Register the exercise and its standard library header in [`exercises/CMakeLists.txt`](exercises/CMakeLists.txt). List any additional standard library symbols that the tests use. Add a link to the [English catalog](EXERCISES.md) and the [Russian catalog](EXERCISES.ru.md).
+- Follow the [exercise infrastructure guide](infrastructure/exercises.md). Add a link to the [English catalog](EXERCISES.md) and the [Russian catalog](EXERCISES.ru.md).
 
 ## Review and merge
 

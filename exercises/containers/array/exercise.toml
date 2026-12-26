@@ -1,0 +1,7 @@
+[reference]
+header = "array"
+aliases = ["get", "swap", "to_array"]
+
+[[stage]]
+name = "Complete"
+tests = ["array.cpp", "tuple_and_creation.cpp"]

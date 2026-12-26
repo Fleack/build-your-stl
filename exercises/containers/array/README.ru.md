@@ -13,10 +13,8 @@
 
 ## Сборка и запуск тестов
 
-После реализации `bys::array` выполните команды из корня проекта.
+После реализации `bys::array` выполните команду из корня проекта.
 
 ```sh
-cmake -S . -B out/array
-cmake --build out/array --target array_tests
-./out/array/exercises/containers/array/array_tests
+./bys test array
 ```

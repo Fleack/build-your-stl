@@ -1,0 +1,7 @@
+[reference]
+header = "span"
+aliases = ["dynamic_extent", "as_bytes", "as_writable_bytes"]
+
+[[stage]]
+name = "Complete"
+tests = ["construction.cpp", "subviews.cpp"]

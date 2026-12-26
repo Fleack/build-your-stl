@@ -1,0 +1,6 @@
+[reference]
+file = "reference.hpp"
+
+[[stage]]
+name = "Complete"
+tests = ["add.cpp"]

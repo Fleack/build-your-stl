@@ -13,10 +13,8 @@ Implement the C++20 fixed-size container in [include/bys/array.hpp](include/bys/
 
 ## Build and run tests
 
-After implementing `bys::array`, run these commands from the project root.
+After implementing `bys::array`, run this command from the project root.
 
 ```sh
-cmake -S . -B out/array
-cmake --build out/array --target array_tests
-./out/array/exercises/containers/array/array_tests
+./bys test array
 ```

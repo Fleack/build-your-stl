@@ -14,10 +14,8 @@ Implement the C++20 `span` in [include/bys/span.hpp](include/bys/span.hpp).
 
 ## Build and run tests
 
-After implementing `bys::span`, run these commands from the project root.
+After implementing `bys::span`, run this command from the project root.
 
 ```sh
-cmake -S . -B out/span
-cmake --build out/span --target span_tests
-./out/span/exercises/views/span/span_tests
+./bys test span
 ```

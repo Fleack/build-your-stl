@@ -13,10 +13,8 @@
 
 ## Сборка и запуск тестов
 
-После реализации `bys::upper_bound` выполните команды из корня проекта.
+После реализации `bys::upper_bound` выполните команду из корня проекта.
 
 ```sh
-cmake -S . -B out/upper_bound
-cmake --build out/upper_bound --target upper_bound_tests
-./out/upper_bound/exercises/algorithms/upper_bound/upper_bound_tests
+./bys test upper_bound
 ```

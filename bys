@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""List build-your-stl exercises and build/run the requested stage."""
+
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from exercise_catalog import CatalogError, load_catalog
+
+
+def find_exercise(catalog, name):
+    for exercise in catalog:
+        if name in (exercise.name, exercise.path):
+            return exercise
+    raise CatalogError(f"Unknown exercise: {name}. Run 'bys list' to see available exercises.")
+
+
+def print_catalog(catalog, name):
+    if name:
+        exercise = find_exercise(catalog, name)
+        print(exercise.path)
+        for number, stage in enumerate(exercise.stages, 1):
+            print(f"  {number}. {stage.name}")
+            if stage.description:
+                print(f"     {stage.description}")
+        return
+    topic = None
+    for exercise in catalog:
+        group = exercise.path.split("/")[0]
+        if topic != group:
+            print(f"{group}:")
+            topic = group
+        count = len(exercise.stages)
+        print(f"  {exercise.name} ({count} stage{'s' if count != 1 else ''})")
+
+
+def build(build_dir, *, reference=False, target=None):
+    build_dir = build_dir.resolve()
+    configure = [
+        "cmake", "-S", str(ROOT), "-B", str(build_dir),
+        f"-DBYS_REFERENCE_TESTS={'ON' if reference else 'OFF'}",
+        f"-DPython3_EXECUTABLE={sys.executable}",
+    ]
+    if not (build_dir / "CMakeCache.txt").exists():
+        configure.append("-DCMAKE_BUILD_TYPE=Debug")
+    subprocess.run(configure, check=True)
+    command = ["cmake", "--build", str(build_dir), "--config", "Debug"]
+    if target:
+        command.extend(["--target", target])
+    subprocess.run(command, check=True)
+
+
+def run_tests(exercise, stage, build_dir):
+    total = len(exercise.stages)
+    if stage == "all":
+        selected = total
+    elif stage.isascii() and stage.isdecimal() and 1 <= int(stage) <= total:
+        selected = int(stage)
+    else:
+        raise CatalogError(f"Invalid stage {stage!r} for {exercise.name}. Choose 1-{total} or all.")
+    print(f"{exercise.path}: Stage {selected}/{total} - {exercise.stages[selected - 1].name}", flush=True)
+    build(build_dir, target=f"{exercise.name}_stage_{selected}")
+    if selected < len(exercise.stages):
+        print(f"Next: ./bys test {exercise.name} {selected + 1}")
+    return 0
+
+
+def check(build_dir):
+    build(build_dir, reference=True)
+    subprocess.run([
+        "ctest", "--test-dir", str(build_dir.resolve()), "-C", "Debug",
+        "--output-on-failure", "--no-tests=error", "--timeout", "60",
+    ], check=True)
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    listing = commands.add_parser("list", help="List exercises or stages")
+    listing.add_argument("exercise", nargs="?")
+    testing = commands.add_parser("test", help="Build and run cumulative tests")
+    testing.add_argument("exercise")
+    testing.add_argument("stage", nargs="?", default="all")
+    testing.add_argument("--build-dir", type=Path, default=ROOT / "out" / "bys")
+    checking = commands.add_parser("check", help="Run reference exercises and framework self-tests")
+    checking.add_argument("--build-dir", type=Path, default=ROOT / "out" / "reference")
+    commands.add_parser("help", help="Show help")
+    args = parser.parse_args()
+    if args.command == "help":
+        parser.print_help()
+        return 0
+    try:
+        if args.command == "check":
+            return check(args.build_dir)
+        catalog = load_catalog(ROOT)
+        if args.command == "list":
+            print_catalog(catalog, args.exercise)
+            return 0
+        return run_tests(find_exercise(catalog, args.exercise), args.stage, args.build_dir)
+    except CatalogError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 2
+    except FileNotFoundError as error:
+        print(f"Error: {error}. Make sure CMake is installed and available on PATH.", file=sys.stderr)
+        return 2
+    except subprocess.CalledProcessError as error:
+        return error.returncode if error.returncode > 0 else 1
+    except KeyboardInterrupt:
+        return 130
+
+
+if __name__ == "__main__":
+    sys.exit(main())

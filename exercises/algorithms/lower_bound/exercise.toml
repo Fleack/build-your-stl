@@ -1,0 +1,6 @@
+[reference]
+header = "algorithm"
+
+[[stage]]
+name = "Complete"
+tests = ["lower_bound.cpp"]

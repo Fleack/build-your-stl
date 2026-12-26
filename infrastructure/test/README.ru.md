@@ -6,26 +6,7 @@
 
 ## Подключение
 
-Добавьте цель в корневой `CMakeLists.txt` проекта:
-
-```cmake
-add_executable(example_tests tests/example.cpp)
-target_link_libraries(example_tests PRIVATE bys_test_main)
-add_test(NAME example COMMAND example_tests)
-```
-
-Добавляйте исходники тестов непосредственно в исполняемый файл, чтобы все тесты вошли в сборку.
-
-Для собственного `main()` подключите `bys_test` вместо `bys_test_main` и используйте:
-
-```cpp
-#include <bys/test/test.hpp>
-
-int main(int argc, char* argv[])
-{
-    return bys::test::run_tests(argc, argv);
-}
-```
+Создайте C++ файл в каталоге `tests/` задания и добавьте его в нужный этап файла `exercise.toml`. См. [руководство по инфраструктуре заданий](../exercises.ru.md).
 
 ## Первый тест
 
@@ -65,20 +46,11 @@ TEST_CASE("vector.access")
 
 ## Запуск
 
-После подключения примера соберите и запустите его из корня проекта.
+Запустите тесты задания из корня проекта через `./bys test <имя>` или укажите этап. Например:
 
 ```sh
-cmake -S . -B out/Debug -DCMAKE_BUILD_TYPE=Debug
-cmake --build out/Debug --target example_tests
-./out/Debug/example_tests
-./out/Debug/example_tests --list
-./out/Debug/example_tests --filter vector.
-./out/Debug/example_tests --run vector.access
-./out/Debug/example_tests --help
+./bys test find 1
 ```
-
-`--filter` выбирает имена, содержащие указанный текст. `--run` выбирает точное имя.
-Используйте только один параметр выбора за раз.
 
 ## Результат
 
@@ -107,12 +79,10 @@ TESTS FAILED
 
 ## Самопроверка фреймворка
 
-Запустите собственные тесты фреймворка из корня проекта.
+Запустите самопроверки фреймворка и эталонные тесты заданий из корня проекта:
 
 ```sh
-cmake -S . -B out/Debug -DCMAKE_BUILD_TYPE=Debug
-cmake --build out/Debug --parallel
-ctest --test-dir out/Debug --output-on-failure
+./bys check
 ```
 
 [Вернуться к проекту](../../README.ru.md)

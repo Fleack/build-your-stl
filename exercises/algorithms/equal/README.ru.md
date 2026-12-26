@@ -13,10 +13,8 @@
 
 ## Сборка и запуск тестов
 
-После реализации `bys::equal` выполните команды из корня проекта.
+После реализации `bys::equal` выполните команду из корня проекта.
 
 ```sh
-cmake -S . -B out/equal
-cmake --build out/equal --target equal_tests
-./out/equal/exercises/algorithms/equal/equal_tests
+./bys test equal
 ```

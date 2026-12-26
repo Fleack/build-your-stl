@@ -13,10 +13,8 @@ Implement the primary C++20 `vector` template in [include/bys/vector.hpp](includ
 
 ## Build and run tests
 
-After implementing `bys::vector`, run these commands from the project root.
+After implementing `bys::vector`, run this command from the project root.
 
 ```sh
-cmake -S . -B out/vector
-cmake --build out/vector --target vector_tests
-./out/vector/exercises/containers/vector/vector_tests
+./bys test vector
 ```

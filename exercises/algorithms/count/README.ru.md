@@ -13,10 +13,8 @@
 
 ## Сборка и запуск тестов
 
-После реализации `bys::count` выполните команды из корня проекта.
+После реализации `bys::count` выполните команду из корня проекта.
 
 ```sh
-cmake -S . -B out/count
-cmake --build out/count --target count_tests
-./out/count/exercises/algorithms/count/count_tests
+./bys test count
 ```

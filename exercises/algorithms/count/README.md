@@ -13,10 +13,8 @@ Implement counting in [include/bys/count.hpp](include/bys/count.hpp).
 
 ## Build and run tests
 
-After implementing `bys::count`, run these commands from the project root.
+After implementing `bys::count`, run this command from the project root.
 
 ```sh
-cmake -S . -B out/count
-cmake --build out/count --target count_tests
-./out/count/exercises/algorithms/count/count_tests
+./bys test count
 ```

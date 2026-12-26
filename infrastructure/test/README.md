@@ -4,28 +4,9 @@
 
 A small C++20 test framework for build-your-stl.
 
-## Add a test target
+## Add a test file
 
-Add this target to the project's root `CMakeLists.txt`:
-
-```cmake
-add_executable(example_tests tests/example.cpp)
-target_link_libraries(example_tests PRIVATE bys_test_main)
-add_test(NAME example COMMAND example_tests)
-```
-
-Add test source files directly to the executable so that all tests are included.
-
-For a custom `main()`, link `bys_test` instead of `bys_test_main` and use:
-
-```cpp
-#include <bys/test/test.hpp>
-
-int main(int argc, char* argv[])
-{
-    return bys::test::run_tests(argc, argv);
-}
-```
+Create a C++ source in the exercise's `tests/` directory and list it in the appropriate stage of `exercise.toml`. See the [exercise infrastructure guide](../exercises.md).
 
 ## Write a test
 
@@ -65,20 +46,11 @@ TEST_CASE("vector.access")
 
 ## Run tests
 
-After adding the example target, build and run it from the project root.
+Run the exercise from the project root using `./bys test <exercise>` or select a stage. For example:
 
 ```sh
-cmake -S . -B out/Debug -DCMAKE_BUILD_TYPE=Debug
-cmake --build out/Debug --target example_tests
-./out/Debug/example_tests
-./out/Debug/example_tests --list
-./out/Debug/example_tests --filter vector.
-./out/Debug/example_tests --run vector.access
-./out/Debug/example_tests --help
+./bys test find 1
 ```
-
-`--filter` selects names containing the given text. `--run` selects an exact name.
-Use one selection option at a time.
 
 ## Read the result
 
@@ -107,12 +79,10 @@ In a Linux or WSL terminal, `ALL TESTS PASSED` appears in green and `TESTS FAILE
 
 ## Check the framework
 
-Run the framework's own tests from the project root.
+Run the framework self-tests together with the reference exercise tests from the project root:
 
 ```sh
-cmake -S . -B out/Debug -DCMAKE_BUILD_TYPE=Debug
-cmake --build out/Debug --parallel
-ctest --test-dir out/Debug --output-on-failure
+./bys check
 ```
 
 [Back to the project](../../README.md)
