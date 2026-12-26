@@ -1,6 +1,22 @@
 [reference]
-header = "algorithm"
+file = "reference.hpp"
 
 [[stage]]
-name = "Complete"
-tests = ["lower_bound.cpp"]
+name = "Basic bound search"
+description = "Find the lower bound in partitioned ranges and subranges."
+test = "basic.cpp"
+
+[[stage]]
+name = "Generic iterators"
+description = "Support forward, bidirectional and random-access iterators, including proxy references."
+test = "iterators.cpp"
+
+[[stage]]
+name = "Custom comparisons"
+description = "Support custom comparators, heterogeneous noncopyable elements and keys, pointer ordering and comparison exceptions."
+test = "comparator.cpp"
+
+[[stage]]
+name = "Standard compliance"
+description = "Support constant expressions, logarithmic comparison bounds and iterator movement bounds."
+test = "compliance.cpp"

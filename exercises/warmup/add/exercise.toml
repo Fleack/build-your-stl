@@ -3,4 +3,4 @@ file = "reference.hpp"
 
 [[stage]]
 name = "Complete"
-tests = ["add.cpp"]
+test = "add.cpp"

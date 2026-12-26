@@ -3,5 +3,31 @@ header = "array"
 aliases = ["get", "swap", "to_array"]
 
 [[stage]]
-name = "Complete"
-tests = ["array.cpp", "tuple_and_creation.cpp"]
+name = "Construction and access"
+description = "Support aggregate initialization, element types, data access and bounds checking."
+test = "basic.cpp"
+
+[[stage]]
+name = "Iterators and empty arrays"
+description = "Support contiguous and reverse iterators, algorithms and zero-sized arrays."
+test = "iterators.cpp"
+
+[[stage]]
+name = "Copy, move, fill and swap"
+description = "Support value copying, moving, filling, swapping and swap exception behavior."
+test = "modifiers.cpp"
+
+[[stage]]
+name = "Comparisons"
+description = "Support equality and lexicographic three-way comparisons."
+test = "comparison.cpp"
+
+[[stage]]
+name = "Tuple protocol and creation"
+description = "Support deduction, get, structured bindings and to_array."
+test = "tuple_and_creation.cpp"
+
+[[stage]]
+name = "Standard compliance"
+description = "Support structural arrays, constant expressions and noexcept requirements."
+test = "compliance.cpp"

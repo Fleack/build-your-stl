@@ -30,7 +30,7 @@ def generate(root):
         ))
         for number, stage in enumerate(exercise.stages, 1):
             lines.append(call(
-                "bys_add_stage", exercise.path, number, *stage.tests
+                "bys_add_stage", exercise.path, number, stage.test, len(exercise.stages)
             ))
     return "\n".join(lines) + "\n"
 

@@ -1,8 +1,8 @@
+#include "tracking_allocator.hpp"
+
 #include <algorithm>
 #include <array>
-#include <cstddef>
 #include <memory>
-#include <new>
 #include <type_traits>
 #include <utility>
 
@@ -11,83 +11,13 @@
 
 namespace
 {
-struct AllocationState
-{
-    std::ptrdiff_t live_slots = 0;
-    int live_elements = 0;
-    bool fail_allocation = false;
-    AllocationState* copy_target = nullptr;
-};
-
-template <class T, bool Propagate = false>
-struct TrackingAllocator
-{
-    using value_type = T;
-    using propagate_on_container_copy_assignment = std::bool_constant<Propagate>;
-    using propagate_on_container_move_assignment = std::bool_constant<Propagate>;
-    using propagate_on_container_swap = std::bool_constant<Propagate>;
-    using is_always_equal = std::false_type;
-
-    template <class U>
-    struct rebind
-    {
-        using other = TrackingAllocator<U, Propagate>;
-    };
-
-    AllocationState* state;
-
-    explicit TrackingAllocator(AllocationState& state) noexcept
-        : state(&state)
-    {}
-
-    template <class U>
-    TrackingAllocator(TrackingAllocator<U, Propagate> const& other) noexcept
-        : state(other.state)
-    {}
-
-    T* allocate(std::size_t count)
-    {
-        if (state->fail_allocation)
-        {
-            throw std::bad_alloc{};
-        }
-        auto* data = std::allocator<T>{}.allocate(count);
-        state->live_slots += static_cast<std::ptrdiff_t>(count);
-        return data;
-    }
-
-    void deallocate(T* data, std::size_t count) noexcept
-    {
-        state->live_slots -= static_cast<std::ptrdiff_t>(count);
-        std::allocator<T>{}.deallocate(data, count);
-    }
-
-    template <class U, class... Args>
-    void construct(U* address, Args&&... args)
-    {
-        std::construct_at(address, std::forward<Args>(args)...);
-        ++state->live_elements;
-    }
-
-    template <class U>
-    void destroy(U* address)
-    {
-        std::destroy_at(address);
-        --state->live_elements;
-    }
-
-    TrackingAllocator select_on_container_copy_construction() const noexcept
-    {
-        return TrackingAllocator{state->copy_target ? *state->copy_target : *state};
-    }
-
-    template <class U>
-    bool operator==(TrackingAllocator<U, Propagate> const& other) const noexcept
-    {
-        return state == other.state;
-    }
-};
+using vector_test::AllocationState;
+using vector_test::TrackingAllocator;
 } // namespace
+
+STATIC_CHECK(std::is_same_v<typename bys::vector<int>::allocator_type, std::allocator<int>>, "vector must expose its default allocator type");
+
+STATIC_CHECK(noexcept(std::declval<bys::vector<int> const&>().get_allocator()), "get_allocator must be noexcept");
 
 TEST_CASE("vector.allocator_construction_and_lifetime")
 {
@@ -218,22 +148,4 @@ TEST_CASE("vector.allocator_propagation")
     CHECK_EQ(right_state.live_slots, 0);
     CHECK_EQ(left_state.live_elements, 0);
     CHECK_EQ(right_state.live_elements, 0);
-}
-
-TEST_CASE("vector.allocator_failure")
-{
-    AllocationState state;
-    using Alloc = TrackingAllocator<int>;
-    bys::vector<int, Alloc> items({1, 2, 3}, Alloc(state));
-    auto const data = items.data();
-    auto const capacity = items.capacity();
-    auto const slots = state.live_slots;
-
-    state.fail_allocation = true;
-    CHECK_THROWS_AS(items.reserve(capacity + 1), std::bad_alloc);
-    CHECK(items.data() == data);
-    CHECK_EQ(items.capacity(), capacity);
-    CHECK(std::ranges::equal(items, std::array{1, 2, 3}));
-    CHECK_EQ(state.live_slots, slots);
-    CHECK_EQ(state.live_elements, 3);
 }

@@ -13,8 +13,21 @@ Implement the primary C++20 `vector` template in [include/bys/vector.hpp](includ
 
 ## Build and run tests
 
-After implementing `bys::vector`, run this command from the project root.
+Test your implementation stage by stage from the project root.
+
+1. Support basic construction, element access and size and capacity queries for int elements.
+2. Support iterator types, reverse iteration, deduction, range construction and assignment.
+3. Support independent copies of nontrivial values and lexicographic comparisons.
+4. Support reserve, shrink_to_fit, resize, clear, append and max_size.
+5. Support insertion and removal overloads, emplace, aliasing and swap.
+6. Support nontrivial, move-only, over-aligned and incomplete element types.
+7. Support custom allocator construction, selection, propagation and unequal allocator moves.
+8. Roll back failed construction, growth and allocations and reject excessive capacity.
+9. Support constant expressions and amortized growth.
 
 ```sh
-./bys test vector
+./bys list vector
+./bys test vector 1
 ```
+
+Run `./bys test vector` to test all stages.

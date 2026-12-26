@@ -14,8 +14,17 @@ Implement the C++20 `span` in [include/bys/span.hpp](include/bys/span.hpp).
 
 ## Build and run tests
 
-After implementing `bys::span`, run this command from the project root.
+Test your implementation stage by stage from the project root.
+
+1. Support empty dynamic views, element access and non-owning copy and rebinding.
+2. Support static extent, array deduction, iterator and sentinel construction, conversions and constexpr access.
+3. Support constrained range construction, C++20 range concepts and borrowed range behavior.
+4. Support runtime and compile-time first, last and subspan views.
+5. Support read-only and writable byte views with correct extent and qualifications.
 
 ```sh
-./bys test span
+./bys list span
+./bys test span 1
 ```
+
+Run `./bys test span` to test all stages.

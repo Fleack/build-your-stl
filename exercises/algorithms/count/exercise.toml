@@ -2,5 +2,16 @@
 header = "algorithm"
 
 [[stage]]
-name = "Complete"
-tests = ["count.cpp"]
+name = "Basic counting"
+description = "Count matching elements within an empty or non-empty range."
+test = "basic.cpp"
+
+[[stage]]
+name = "Generic iterators and values"
+description = "Support const elements, single-pass iterators, heterogeneous values and the iterator difference type."
+test = "iterators.cpp"
+
+[[stage]]
+name = "Standard compliance"
+description = "Support constant expressions and the exact comparison count."
+test = "compliance.cpp"

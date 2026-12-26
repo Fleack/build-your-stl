@@ -3,5 +3,26 @@ header = "span"
 aliases = ["dynamic_extent", "as_bytes", "as_writable_bytes"]
 
 [[stage]]
-name = "Complete"
-tests = ["construction.cpp", "subviews.cpp"]
+name = "Dynamic views"
+description = "Support empty dynamic views, element access and non-owning copy and rebinding."
+test = "basic.cpp"
+
+[[stage]]
+name = "Fixed extent and construction"
+description = "Support static extent, array deduction, iterator and sentinel construction, conversions and constexpr access."
+test = "construction.cpp"
+
+[[stage]]
+name = "Range integration"
+description = "Support constrained range construction, C++20 range concepts and borrowed range behavior."
+test = "ranges.cpp"
+
+[[stage]]
+name = "Subviews"
+description = "Support runtime and compile-time first, last and subspan views."
+test = "subviews.cpp"
+
+[[stage]]
+name = "Byte views"
+description = "Support read-only and writable byte views with correct extent and qualifications."
+test = "bytes.cpp"

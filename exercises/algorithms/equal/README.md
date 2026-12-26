@@ -13,8 +13,15 @@ Implement element-by-element comparison of two ranges in [include/bys/equal.hpp]
 
 ## Build and run tests
 
-After implementing `bys::equal`, run this command from the project root.
+Test your implementation stage by stage from the project root.
+
+1. Compare bounded ranges, including empty ranges and mismatches.
+2. Compare ranges of different iterator categories and single-pass input ranges.
+3. Support constant expressions and comparison bounds, including unequal range lengths.
 
 ```sh
-./bys test equal
+./bys list equal
+./bys test equal 1
 ```
+
+Run `./bys test equal` to test all stages.

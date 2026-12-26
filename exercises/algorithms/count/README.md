@@ -13,8 +13,15 @@ Implement counting in [include/bys/count.hpp](include/bys/count.hpp).
 
 ## Build and run tests
 
-After implementing `bys::count`, run this command from the project root.
+Test your implementation stage by stage from the project root.
+
+1. Count matching elements within an empty or non-empty range.
+2. Support const elements, single-pass iterators, heterogeneous values and the iterator difference type.
+3. Support constant expressions and the exact comparison count.
 
 ```sh
-./bys test count
+./bys list count
+./bys test count 1
 ```
+
+Run `./bys test count` to test all stages.

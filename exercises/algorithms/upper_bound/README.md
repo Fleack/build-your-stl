@@ -13,8 +13,16 @@ Implement both classic `upper_bound` overloads in [include/bys/upper_bound.hpp](
 
 ## Build and run tests
 
-After implementing `bys::upper_bound`, run this command from the project root.
+Test your implementation stage by stage from the project root.
+
+1. Find the upper bound in partitioned ranges and subranges.
+2. Support forward iterators and proxy references.
+3. Support custom comparators, heterogeneous noncopyable keys and comparator exceptions.
+4. Support constant expressions and logarithmic comparison bounds.
 
 ```sh
-./bys test upper_bound
+./bys list upper_bound
+./bys test upper_bound 1
 ```
+
+Run `./bys test upper_bound` to test all stages.

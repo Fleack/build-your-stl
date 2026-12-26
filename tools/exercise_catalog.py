@@ -13,7 +13,7 @@ class CatalogError(ValueError):
 @dataclass(frozen=True)
 class Stage:
     name: str
-    tests: tuple[str, ...]
+    test: str
     description: str = ""
 
 
@@ -106,24 +106,19 @@ def read_exercise(path, exercises):
     used_tests = set()
     for number, stage in enumerate(array(data.get("stage"), f"{path}: stage"), 1):
         context = f"{path}: stage {number}"
-        fields(stage, ("name", "description", "tests"), context)
+        fields(stage, ("name", "description", "test"), context)
         name = string(stage.get("name"), f"{context}.name")
         description = stage.get("description", "")
         if not isinstance(description, str):
             raise CatalogError(f"{context}.description: expected a string")
-        tests = []
-        for source in array(stage.get("tests"), f"{context}.tests"):
-            source = existing_file(directory / "tests", source, context)
-            if not source.endswith(".cpp"):
-                raise CatalogError(f"{context}: test source must end in .cpp: {source}")
-            resolved = (directory / "tests" / source).resolve()
-            if resolved in used_tests:
-                raise CatalogError(f"{context}: test source already assigned: {source}")
-            used_tests.add(resolved)
-            tests.append(source)
-        if not tests:
-            raise CatalogError(f"{context}: at least one test source is required")
-        stages.append(Stage(name, tuple(tests), description))
+        source = existing_file(directory / "tests", stage.get("test"), f"{context}.test")
+        if not source.endswith(".cpp"):
+            raise CatalogError(f"{context}: test source must end in .cpp: {source}")
+        resolved = (directory / "tests" / source).resolve()
+        if resolved in used_tests:
+            raise CatalogError(f"{context}: test source already assigned: {source}")
+        used_tests.add(resolved)
+        stages.append(Stage(name, source, description))
     if not stages:
         raise CatalogError(f"{path}: at least one stage is required")
     return Exercise(directory.relative_to(exercises).as_posix(), reference, tuple(stages))

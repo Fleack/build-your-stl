@@ -13,8 +13,16 @@ Implement both classic `lower_bound` overloads in [include/bys/lower_bound.hpp](
 
 ## Build and run tests
 
-After implementing `bys::lower_bound`, run this command from the project root.
+Test your implementation stage by stage from the project root.
+
+1. Find the lower bound in partitioned ranges and subranges.
+2. Support forward, bidirectional and random-access iterators, including proxy references.
+3. Support custom comparators, heterogeneous noncopyable elements and keys, pointer ordering and comparison exceptions.
+4. Support constant expressions, logarithmic comparison bounds and iterator movement bounds.
 
 ```sh
-./bys test lower_bound
+./bys list lower_bound
+./bys test lower_bound 1
 ```
+
+Run `./bys test lower_bound` to test all stages.
