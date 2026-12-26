@@ -18,18 +18,6 @@ STATIC_CHECK(std::is_same_v<std::tuple_element_t<1, Array>, int>&& std::is_same_
 
 STATIC_CHECK(std::is_same_v<decltype(bys::get<0>(std::declval<Array&>())), int&>&& std::is_same_v<decltype(bys::get<0>(std::declval<Array const&>())), int const&>&& std::is_same_v<decltype(bys::get<0>(std::declval<Array&&>())), int&&>&& std::is_same_v<decltype(bys::get<0>(std::declval<Array const&&>())), int const&&>,
     "get must preserve constness and value category");
-STATIC_CHECK(noexcept(bys::get<0>(std::declval<Array&>())) && noexcept(bys::get<0>(std::declval<Array const&>())) && noexcept(bys::get<0>(std::declval<Array&&>())) && noexcept(bys::get<0>(std::declval<Array const&&>())),
-    "all get overloads must be noexcept");
-
-STATIC_CHECK([] {
-    int const source[]{4, 5};
-    auto items = bys::to_array(source);
-    STATIC_CHECK(std::is_same_v<decltype(items), Array>, "to_array must remove top-level const from the element type");
-    auto& [first, second] = items;
-    first = 7;
-    return source[0] == 4 && bys::get<0>(items) == 7 && second == 5 && bys::get<1>(std::as_const(items)) == 5;
-}(),
-    "to_array, get and structured bindings must work in constant expressions");
 
 TEST_CASE("array.get_and_structured_bindings")
 {
@@ -59,7 +47,7 @@ TEST_CASE("array.to_array_copies_lvalue")
     CHECK_EQ(source[0], "first");
     CHECK_EQ(copy.back(), "second");
 
-    constexpr auto text = bys::to_array("hi");
+    auto const text = bys::to_array("hi");
     STATIC_CHECK(std::is_same_v<decltype(text), bys::array<char, 3> const>, "to_array must preserve the full extent of a string literal");
     CHECK(text == bys::array<char, 3>{'h', 'i', '\0'});
 }

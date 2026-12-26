@@ -2,5 +2,16 @@
 header = "algorithm"
 
 [[stage]]
-name = "Complete"
-tests = ["equal.cpp"]
+name = "Basic equality"
+description = "Compare bounded ranges, including empty ranges and mismatches."
+test = "basic.cpp"
+
+[[stage]]
+name = "Generic iterators"
+description = "Compare ranges of different iterator categories and single-pass input ranges."
+test = "iterators.cpp"
+
+[[stage]]
+name = "Standard compliance"
+description = "Support constant expressions and comparison bounds, including unequal range lengths."
+test = "compliance.cpp"

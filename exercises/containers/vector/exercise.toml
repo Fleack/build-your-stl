@@ -3,5 +3,46 @@ header = "vector"
 aliases = ["swap", "erase", "erase_if"]
 
 [[stage]]
-name = "Complete"
-tests = ["allocator.cpp", "lifetime.cpp", "modifiers.cpp", "vector.cpp"]
+name = "Construction and access"
+description = "Support basic construction, element access and size and capacity queries for int elements."
+test = "basic.cpp"
+
+[[stage]]
+name = "Iterators and range operations"
+description = "Support iterator types, reverse iteration, deduction, range construction and assignment."
+test = "iterators.cpp"
+
+[[stage]]
+name = "Value semantics and comparisons"
+description = "Support independent copies of nontrivial values and lexicographic comparisons."
+test = "value_semantics.cpp"
+
+[[stage]]
+name = "Capacity and resizing"
+description = "Support reserve, shrink_to_fit, resize, clear, append and max_size."
+test = "capacity.cpp"
+
+[[stage]]
+name = "Insertion, erasure and swap"
+description = "Support insertion and removal overloads, emplace, aliasing and swap."
+test = "modifiers.cpp"
+
+[[stage]]
+name = "Element lifetime"
+description = "Support nontrivial, move-only, over-aligned and incomplete element types."
+test = "lifetime.cpp"
+
+[[stage]]
+name = "Allocators"
+description = "Support custom allocator construction, selection, propagation and unequal allocator moves."
+test = "allocator.cpp"
+
+[[stage]]
+name = "Exception safety"
+description = "Roll back failed construction, growth and allocations and reject excessive capacity."
+test = "exceptions.cpp"
+
+[[stage]]
+name = "Standard compliance"
+description = "Support constant expressions and amortized growth."
+test = "compliance.cpp"

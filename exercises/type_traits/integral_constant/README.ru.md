@@ -14,7 +14,5 @@
 После реализации выполни команды из корня проекта.
 
 ```sh
-cmake -S . -B out/integral_constant
-cmake --build out/integral_constant --target integral_constant_tests
-./out/integral_constant/exercises/type_traits/integral_constant/integral_constant_tests
+./bys test integral_constant
 ```

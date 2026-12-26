@@ -4,14 +4,14 @@ header = "algorithm"
 [[stage]]
 name = "Basic search"
 description = "Find the first match within the given range, including empty ranges and missing values."
-tests = ["basic.cpp"]
+test = "basic.cpp"
 
 [[stage]]
 name = "Generic iterators and values"
 description = "Support const elements, single-pass iterators and heterogeneous comparisons."
-tests = ["iterators.cpp"]
+test = "iterators.cpp"
 
 [[stage]]
 name = "Standard compliance"
 description = "Support constant expressions and the required comparison bound."
-tests = ["compliance.cpp"]
+test = "compliance.cpp"

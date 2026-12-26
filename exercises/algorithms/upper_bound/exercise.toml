@@ -2,5 +2,21 @@
 header = "algorithm"
 
 [[stage]]
-name = "Complete"
-tests = ["upper_bound.cpp"]
+name = "Basic bound search"
+description = "Find the upper bound in partitioned ranges and subranges."
+test = "basic.cpp"
+
+[[stage]]
+name = "Generic iterators"
+description = "Support forward iterators and proxy references."
+test = "iterators.cpp"
+
+[[stage]]
+name = "Custom comparisons"
+description = "Support custom comparators, heterogeneous noncopyable keys and comparator exceptions."
+test = "comparator.cpp"
+
+[[stage]]
+name = "Standard compliance"
+description = "Support constant expressions and logarithmic comparison bounds."
+test = "compliance.cpp"

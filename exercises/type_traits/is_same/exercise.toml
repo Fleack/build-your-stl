@@ -1,0 +1,7 @@
+[reference]
+header = "type_traits"
+aliases = ["is_same_v"]
+
+[[stage]]
+name = "Type equality and trait interface"
+test = "is_same.cpp"

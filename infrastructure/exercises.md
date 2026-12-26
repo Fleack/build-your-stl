@@ -15,22 +15,22 @@ header = "algorithm"
 [[stage]]
 name = "Basic search"
 description = "Find the first match within the given range, including empty ranges and missing values."
-tests = ["basic.cpp"]
+test = "basic.cpp"
 
 [[stage]]
 name = "Generic iterators and values"
 description = "Support const elements, single-pass iterators and heterogeneous comparisons."
-tests = ["iterators.cpp"]
+test = "iterators.cpp"
 
 [[stage]]
 name = "Standard compliance"
 description = "Support constant expressions and the required comparison bound."
-tests = ["compliance.cpp"]
+test = "compliance.cpp"
 ```
 
-The standard header must provide the exercise's name. If the tests use other standard-library symbols, list them in `aliases`, for example `aliases = ["swap", "get"]` for `array`. For an exercise without a standard-library equivalent, use `[reference]` with `file = "reference.hpp"` instead. The referenced file must be inside the exercise directory.
+The standard header must provide the exercise's name. If the tests use other standard-library symbols, list them in `aliases`, for example `aliases = ["swap", "get"]` for `array`. For an exercise without a standard-library equivalent or when a compatibility adapter is required, use `[reference]` with `file = "reference.hpp"` instead. The referenced file must be inside the exercise directory.
 
-Stage numbers start at 1 and follow the order of the TOML array. The list of tests in each stage contains only the new C++ source files added at that stage. Paths are relative to `tests/`. A source may appear only once. Use simple relative paths with letters, digits, underscores, dots, slashes, plus or minus signs. A stage must contain at least one source.
+Stage numbers start at 1 and follow the order of the TOML array. Each stage specifies one C++ test source in `test`, relative to `tests/`. A source may appear only once. Use simple relative paths with letters, digits, underscores, dots, slashes, plus or minus signs.
 
 Describe the requirements in the README and optionally in the stage's `description`. Tests in earlier stages must still compile and pass in subsequent stages. Organize test names and files by the behaviors they cover.
 
@@ -50,4 +50,4 @@ For IDEs that support CMake, each stage has an automatically generated run targe
 
 Run `./bys check` to check all stages against reference implementations and run the framework self-tests. Run the infrastructure tests with `python3 -m unittest discover -s tools/tests -v`.
 
-The reference report names each stage after its new test files, for example `exercise.find.basic (Stage 1)`. Multiple file names are joined with `+`. The test still includes all earlier stages.
+The reference report contains one cumulative test per exercise, for example `exercise.find`. Only the final stage executable is built and run by default in reference mode, so each test runs once. Earlier stage targets remain available for explicit builds.

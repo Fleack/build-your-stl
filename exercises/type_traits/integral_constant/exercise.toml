@@ -1,0 +1,7 @@
+[reference]
+header = "type_traits"
+aliases = ["bool_constant", "true_type", "false_type"]
+
+[[stage]]
+name = "Integral constant and boolean aliases"
+test = "integral_constant.cpp"

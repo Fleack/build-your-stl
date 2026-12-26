@@ -20,12 +20,12 @@ file = "reference.hpp"
 
 [[stage]]
 name = "Basic"
-tests = ["basic.cpp"]
+test = "basic.cpp"
 
 [[stage]]
 name = "Advanced"
 description = "Additional API"
-tests = ["advanced.cpp"]
+test = "advanced.cpp"
 """
 
 
@@ -49,8 +49,8 @@ class CatalogTests(unittest.TestCase):
     def test_reads_stages_in_order(self):
         exercise, = load_catalog(self.root)
         self.assertEqual(exercise.path, "example/sample")
-        self.assertEqual([stage.tests for stage in exercise.stages],
-                         [("basic.cpp",), ("advanced.cpp",)])
+        self.assertEqual([stage.test for stage in exercise.stages],
+                         ["basic.cpp", "advanced.cpp"])
         self.assertEqual(exercise.stages[1].description, "Additional API")
         self.assertIn("bys_add_stage", generate(self.root))
 
@@ -59,7 +59,8 @@ class CatalogTests(unittest.TestCase):
             "duplicate file": MANIFEST.replace("advanced.cpp", "basic.cpp"),
             "missing file": MANIFEST.replace("advanced.cpp", "missing.cpp"),
             "outside tests": MANIFEST.replace("advanced.cpp", "../reference.hpp"),
-            "empty stage": MANIFEST.replace('["advanced.cpp"]', "[]"),
+            "empty stage": MANIFEST.replace('"advanced.cpp"', '""'),
+            "multiple files": MANIFEST.replace('"advanced.cpp"', '["advanced.cpp", "basic.cpp"]'),
             "unknown field": MANIFEST.replace("description =", "typo ="),
             "bad reference": MANIFEST.replace('file = "reference.hpp"', ""),
             "duplicate reference types": MANIFEST.replace(
@@ -87,7 +88,7 @@ class CatalogTests(unittest.TestCase):
         for exercise in catalog:
             tests = exercises / exercise.path / "tests"
             actual_sources = {source.relative_to(tests).as_posix() for source in tests.rglob("*.cpp")}
-            configured_sources = {source for stage in exercise.stages for source in stage.tests}
+            configured_sources = {stage.test for stage in exercise.stages}
             with self.subTest(exercise=exercise.name):
                 self.assertEqual(configured_sources, actual_sources)
 
@@ -159,10 +160,27 @@ TEST_CASE("sample.advanced") { CHECK(bys::advanced() == 2); }
             # A reference build must work even with an incomplete student solution.
             write(header, partial)
             output = command(*cli, "check")
-            self.assertIn("exercise.sample.basic (Stage 1)", output)
-            self.assertIn("exercise.sample.advanced (Stage 2)", output)
+            self.assertIn("exercise.sample", output)
             self.assertIn("framework.unit", output)
             self.assertIn("100% tests passed", output)
+            reference_output = command("ctest", "--test-dir", str(root / "out" / "reference"),
+                                       "-C", "Debug", "-V", "-R", r"^exercise\.sample$")
+            self.assertEqual(reference_output.count("[PASS] sample.basic"), 1)
+            self.assertEqual(reference_output.count("[PASS] sample.advanced"), 1)
+            self.assertIn("Tests: 2 passed, 0 failed", reference_output)
+            self.assertIn("Total Tests: 1", command(
+                "ctest", "--test-dir", str(root / "out" / "reference"),
+                "-C", "Debug", "-N", "-R", r"^exercise\.sample"))
+
+            # Explicit stage targets remain cumulative even in a reference build.
+            output = command("cmake", "--build", str(root / "out" / "reference"),
+                             "--config", "Debug", "--target", "sample_stage_1")
+            self.assertIn("[PASS] sample.basic", output)
+            self.assertNotIn("sample.advanced", output)
+            output = command("cmake", "--build", str(root / "out" / "reference"),
+                             "--config", "Debug", "--target", "sample_stage_2")
+            self.assertIn("[PASS] sample.basic", output)
+            self.assertIn("[PASS] sample.advanced", output)
 
             # An edited manifest must take effect in the IDE/direct CMake build
             # without a manual configure step.
@@ -172,15 +190,35 @@ TEST_CASE("sample.advanced") { CHECK(bys::advanced() == 2); }
 #include <bys/test/test.hpp>
 TEST_CASE("sample.extra") { CHECK(bys::basic() == 1); }
 """)
-            write(exercise / "exercise.toml", MANIFEST.replace(
-                'tests = ["advanced.cpp"]', 'tests = ["advanced.cpp", "extra.cpp"]'))
+            write(exercise / "exercise.toml", MANIFEST + """
+[[stage]]
+name = "Extra"
+test = "extra.cpp"
+""")
             output = command("cmake", "--build", str(root / "out" / "bys"),
                              "--target", "sample_stage_2")
+            self.assertNotIn("sample.extra", output)
+            output = command("cmake", "--build", str(root / "out" / "bys"),
+                             "--target", "sample_stage_3")
             self.assertIn("[PASS] sample.extra", output)
             self.assertIn("[PASS] sample.basic", output)
             self.assertIn("[PASS] sample.advanced", output)
             output = command(*cli, "check")
-            self.assertIn("exercise.sample.advanced+extra (Stage 2)", output)
+            self.assertIn("exercise.sample", output)
+            reference_output = command("ctest", "--test-dir", str(root / "out" / "reference"),
+                                       "-C", "Debug", "-V", "-R", r"^exercise\.sample$")
+            for name in ("basic", "advanced", "extra"):
+                self.assertEqual(reference_output.count(f"[PASS] sample.{name}"), 1)
+            self.assertIn("Tests: 3 passed, 0 failed", reference_output)
+
+            # Duplicate test names from different stages must still fail CI.
+            write(exercise / "tests" / "extra.cpp", """
+#include <bys/sample.hpp>
+#include <bys/test/test.hpp>
+TEST_CASE("sample.basic") { CHECK(bys::basic() == 1); }
+""")
+            output = command(*cli, "check", success=False)
+            self.assertIn("duplicate test name: sample.basic", output)
 
 
 if __name__ == "__main__":

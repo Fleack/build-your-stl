@@ -14,7 +14,5 @@ The template takes a type `T` and a value `v` of type `T`. Support any `T` allow
 After implementing the exercise, run these commands from the project root.
 
 ```sh
-cmake -S . -B out/integral_constant
-cmake --build out/integral_constant --target integral_constant_tests
-./out/integral_constant/exercises/type_traits/integral_constant/integral_constant_tests
+./bys test integral_constant
 ```
